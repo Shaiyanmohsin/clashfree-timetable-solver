@@ -25,6 +25,7 @@ private:
     std::vector<Course> courses;
     std::vector<std::vector<int>> graph;
     std::vector<int> assignedSlots;
+    std::vector<Slot> availableSlots;
     bool colorGraph(int courseIndex, int slotCount);
     int findCourse(const std::string& code) const;
 };
