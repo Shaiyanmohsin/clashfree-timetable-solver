@@ -49,6 +49,7 @@ bool Scheduler::colorGraph(int courseIndex, int slotCount) {
 
 bool Scheduler::createSchedule(const std::vector<Slot>& slots) {
     if (slots.empty() && !courses.empty()) return false;
+    availableSlots = slots;
     std::fill(assignedSlots.begin(), assignedSlots.end(), -1);
     return colorGraph(0, static_cast<int>(slots.size()));
 }
@@ -59,7 +60,10 @@ void Scheduler::printSchedule() const {
     for (std::size_t i = 0; i < courses.size(); ++i) {
         std::cout << courses[i].code << " | " << courses[i].name << " | ";
         if (assignedSlots[i] < 0) std::cout << "Not scheduled";
-        else std::cout << "Slot " << assignedSlots[i] + 1;
+        else {
+            const Slot& slot = availableSlots[assignedSlots[i]];
+            std::cout << slot.day << " at " << slot.time;
+        }
         std::cout << '\n';
     }
 }
